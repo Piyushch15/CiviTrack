@@ -1,0 +1,155 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background text-on-surface font-body;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display font-bold;
+    line-height: 1.2;
+  }
+
+  a { @apply text-primary hover:text-primary-container transition-colors; }
+
+  input, textarea, select {
+    @apply font-body;
+  }
+
+  /* Leaflet override */
+  .leaflet-container { border-radius: 1rem; z-index: 10; }
+}
+
+@layer components {
+  /* === BUTTONS === */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl
+           bg-primary text-white font-display font-semibold text-sm
+           transition-all duration-200 hover:bg-primary-container hover:text-on-primary-container hover:shadow-ambient
+           focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2
+           disabled:opacity-50 disabled:cursor-not-allowed;
+    background-image: linear-gradient(to bottom, rgba(255,255,255,0.1), transparent);
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl
+           bg-primary-fixed text-on-primary-fixed font-display font-semibold text-sm
+           transition-all duration-200 hover:bg-primary-fixed-dim
+           focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg
+           text-on-surface-variant font-medium text-sm
+           transition-all duration-200 hover:bg-surface-container hover:text-on-surface
+           focus:outline-none;
+  }
+
+  /* === CARDS === */
+  .card {
+    @apply bg-surface-container-lowest rounded-2xl shadow-card border border-surface-border
+           transition-all duration-200 hover:shadow-ambient;
+  }
+
+  .card-section {
+    @apply bg-surface-container-low rounded-2xl p-6;
+  }
+
+  /* === INPUTS === */
+  .input {
+    @apply w-full bg-surface-container rounded-xl px-4 py-3
+           text-on-surface font-body text-sm
+           border border-surface-border outline-none
+           transition-all duration-200
+           placeholder:text-outline
+           focus:bg-surface-container-lowest focus:border-primary focus:ring-2 focus:ring-primary/20;
+  }
+
+  .label {
+    @apply block text-sm font-display font-semibold text-on-surface mb-2;
+  }
+
+  /* === STATUS BADGES === */
+  .badge-sent {
+    @apply inline-flex items-center gap-1 auto-cols-auto px-3 py-1 rounded-full text-xs font-semibold
+           bg-secondary-container text-on-secondary-container;
+  }
+  .badge-pending {
+    @apply inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold
+           bg-tertiary-container text-on-tertiary-container;
+  }
+  .badge-escalated {
+    @apply inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold
+           bg-error-container text-on-error-container;
+  }
+  .badge-resolved {
+    @apply inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold
+           bg-secondary-container text-on-secondary-container;
+  }
+  .badge-in_progress {
+    @apply inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold
+           bg-primary-container text-on-primary-container;
+  }
+
+  /* === GLASS EFFECT === */
+  .glass {
+    @apply bg-white/80 backdrop-blur-glass border-b border-surface-border;
+  }
+
+  /* === HERO GRADIENT === */
+  .hero-gradient {
+    background: linear-gradient(135deg, #0f4c81 0%, #047857 100%);
+  }
+  
+  .hero-bg {
+    @apply bg-slate-50;
+    background-image: 
+      radial-gradient(circle at top left, rgba(15, 65, 129, 0.08) 0px, transparent 40%),
+      radial-gradient(circle at top right, rgba(5, 150, 105, 0.05) 0px, transparent 35%);
+  }
+
+  /* === NAV === */
+  .nav-link {
+    @apply text-sm font-medium text-on-surface-variant hover:text-primary hover:bg-primary-fixed
+           transition-colors duration-150 px-4 py-2 rounded-xl;
+  }
+  .nav-link-active {
+    @apply text-sm font-bold text-on-primary-fixed bg-primary-fixed px-4 py-2 rounded-xl;
+  }
+
+  /* === PAGE LAYOUT === */
+  .page-wrapper {
+    @apply min-h-screen bg-slate-50 pt-20; /* pt-20 to account for fixed navbar */
+  }
+
+  .page-content {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #f8fafc; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+/* Leaflet popup customization */
+.leaflet-popup-content-wrapper {
+  border-radius: 12px !important;
+  box-shadow: 0 16px 32px -4px rgba(15, 23, 42, 0.1) !important;
+  font-family: 'Inter', sans-serif !important;
+}
