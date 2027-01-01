@@ -25,9 +25,7 @@ function App() {
           <Route path="/track" element={
             <ProtectedRoute><TrackComplaints /></ProtectedRoute>
           } />
-          <Route path="/dashboard" element={
-            <ProtectedRoute><Dashboard /></ProtectedRoute>
-          } />
+          <Route path="/dashboard" element={<Dashboard />} />
           {/* 404 */}
           <Route path="*" element={
             <div className="min-h-screen bg-background flex items-center justify-center">
