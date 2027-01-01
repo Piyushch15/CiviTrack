@@ -1,11 +1,11 @@
 const mongoose = require('mongoose');
-const { v4: uuidv4 } = require('uuid');
+const crypto = require('crypto');
 
 const complaintSchema = new mongoose.Schema(
   {
     trackingId: {
       type: String,
-      default: () => 'CVT-' + uuidv4().slice(0, 8).toUpperCase(),
+      default: () => 'CVT-' + crypto.randomUUID().slice(0, 8).toUpperCase(),
       unique: true,
     },
     userId: {
